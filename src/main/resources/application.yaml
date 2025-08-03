@@ -1,0 +1,34 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: api-ms-one
+              uri:
+                - http://localhost:8081
+              predicates:
+                - Path=/api/v1/*
+            - id: api-ms-two
+              uri:
+                - http://localhost:8081
+              predicates:
+                - Path=/api/v1/*
+            - id: api-ms-three
+              uri:
+                - http://localhost:8081
+            - id: api-ms-four
+              uri:
+                - http://localhost:8081
+            - id: api-ms-five
+              uri:
+                - http://localhost:8081
+            - id: api-ms-six
+              uri:
+                - http://localhost:8081
+logging:
+  level:
+    root: error
+    org.springframework.cloud.gateway: trace
+    org.springframework.http.server.reactive: trace
+
